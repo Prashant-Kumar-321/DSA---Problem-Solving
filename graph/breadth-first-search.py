@@ -6,8 +6,7 @@ current_folder = Path(__file__).resolve().parent
 sys.stdout = open(current_folder / 'output.txt', 'w')
 sys.stdin = open(current_folder / 'input.txt', 'r')
 
-
-def bfs(graph: list[list[bool]], source: int, predecesor: list[int], shortest_path: list[int], level: int) -> None: 
+def bfs(graph: list[list[bool]], source: int, predecesor: list[int], shortest_path: list[int], level: int) -> None:
     curr_level = [source]
     visited = [False] * len(graph)
     shortest_path[source] = 0
@@ -17,12 +16,14 @@ def bfs(graph: list[list[bool]], source: int, predecesor: list[int], shortest_pa
         next_level = list()
 
         for u in curr_level: 
-            for i in range(len(graph[u])): 
-                if graph[u][i] and not visited[i]: 
-                    next_level.append(i)
-                    predecesor[i] = u 
-                    shortest_path[i] = level
-                    visited[i] = True
+            print(u, end = " ")
+
+            for neigh in graph[u]: 
+                if not visited[neigh]: 
+                    next_level.append(neigh)
+                    predecesor[neigh] = u 
+                    shortest_path[neigh] = level
+                    visited[neigh] = True
 
         level += 1
         curr_level = next_level
@@ -55,21 +56,35 @@ def breadth_first_search(graph: list[list[bool]], source: int) -> tuple[list[int
 
 
 def solution() -> None:
-    vertices = int(input())
-    edges = int(input())
 
     # Adjacency Matrix Representation of the Graph
-    graph = [[False] * vertices for _ in range(vertices)]
+    # vertices = int(input())
+    # edges = int(input())
 
-    # Record the Edges 
-    for _ in range(edges): 
-        v, w = list(map(int, input().split()))
-        graph[v][w] = True
+    # # Adjacency Matrix Representation of the Graph
+    # graph = [[False] * vertices for _ in range(vertices)]
+
+    # # Record the Edges 
+    # for _ in range(edges): 
+    #     v, w = list(map(int, input().split()))
+    #     graph[v][w] = True
+
+
+    # Adjacency List Representation of Graph
+    vertices = int(input())
+    graph = [[]] * vertices
+
+    for i in range(vertices): 
+        adj_list = input()
+
+        if not adj_list: 
+            continue 
+
+        adj_list = list(map(int, adj_list.split()))
+        graph[i] = adj_list
 
     source = 0
     predecesor, shortest_paths = breadth_first_search(graph, source=source)
-
-    print_shortest_path(predecesor, 2)  
 
 
 if __name__ == "__main__":

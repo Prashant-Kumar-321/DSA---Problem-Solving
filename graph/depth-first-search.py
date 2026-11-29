@@ -28,10 +28,16 @@ def depth_first_search(graph: list[list[int]], source: int):
 
 def solution() -> None:
     vertices = int(input())
-    graph = [None] * vertices
+    graph = [[]] * vertices
 
     for i in range(vertices): 
-        graph[i] = list(map(int, input().split()))
+        adj_list = input()
+
+        if not adj_list: 
+            continue
+
+        adj_list = list(map(int, adj_list.split()))
+        graph[i] = adj_list
 
     depth_first_search(graph, 0)
 

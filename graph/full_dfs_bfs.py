@@ -50,6 +50,8 @@ class Full_DFS_BFS:
                 self.visit(vertex, visited, vertices_connected_component)
                 self.connected_components.append(vertices_connected_component)
 
+    def bfs(self): 
+        ...
 
     def print_graph(self):
         print(self.graph)
